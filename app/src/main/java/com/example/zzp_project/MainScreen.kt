@@ -39,6 +39,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -53,16 +54,14 @@ import kotlin.math.roundToInt
 @Composable
 fun MapScreen() {
     val maps = mapOf(
-        "Piwnica" to R.drawable.piwnica,
-        "Parter" to R.drawable.parter_00,
-        "Pietro_1" to R.drawable.pietro_01,
-        "Pietro_2" to R.drawable.pietro_02,
-        "Pietro_3" to R.drawable.pietro_03,
-        "Pietro_4" to R.drawable.pietro_04,
-        "Pietro_5" to R.drawable.pietro_05,
-        "Dach" to R.drawable.dach_06
-
-
+        R.string.floor_basement to R.drawable.piwnica,
+        R.string.floor_ground to R.drawable.parter_00,
+        R.string.floor_1 to R.drawable.pietro_01,
+        R.string.floor_2 to R.drawable.pietro_02,
+        R.string.floor_3 to R.drawable.pietro_03,
+        R.string.floor_4 to R.drawable.pietro_04,
+        R.string.floor_5 to R.drawable.pietro_05,
+        R.string.floor_roof to R.drawable.dach_06
     )
     var searchResults by remember { mutableStateOf(listOf<String>()) }
 
@@ -72,7 +71,7 @@ fun MapScreen() {
 
     val keys = maps.keys.toList()              // lista pięter w kolejności mapy
     var selectedMap by rememberSaveable {
-        mutableStateOf("Pietro_1")
+        mutableStateOf(R.string.floor_1)
     }
 
     val currentIndex = keys.indexOf(selectedMap)
@@ -171,7 +170,7 @@ fun MapScreen() {
                         if(search){
                             val grenadePositions = getGrenadePositions(searchNumber)
                             grenadePositions.forEach { (position, route) ->
-                                selectedMap=route
+                                selectedMap = keys[currentIndex + 1]
 
                                 val offsetX = with(density) { (position.first * imageSize.width).toDp() }
                                 val offsetY = with(density) { (position.second * imageSize.height).toDp() }
@@ -276,7 +275,7 @@ fun MapScreen() {
                                     emptyList()
                                 }
                             },
-                            placeholder = { Text("Wpisz numer sali...", color = Color.Gray) },
+                            placeholder = { Text(stringResource(R.string.hint), color = Color.Gray) },
                             singleLine = true,
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -371,7 +370,7 @@ fun MapScreen() {
                             .padding(horizontal = 20.dp, vertical = 15.dp)
                     ) {
                         Text(
-                            text = selectedMap,
+                            text = stringResource(id = selectedMap),
                             color = Color.White,
                             fontSize = 20.sp
                         )
